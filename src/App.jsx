@@ -1,42 +1,47 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import SearchBar from './SearchBar'
 import MovieList from './MovieList'
+import MovieDetail from './MovieDetail'
+import ErrorMessage from './ErrorMessage'
 import './App.css'
 
 function App() {
 
+  const [movies, setMovies] = useState([]);
+  const [res, setRes] = useState(true);
+  const [selectedMovie, setSelectedMovie] = useState(null);
+
+  function search(query) {
+    fetch(`http://www.omdbapi.com/?s=${query}&apikey=a7130018`).then(response => response.json()).then(data => {
+      if (data.Response === "True"){
+        setMovies(data.Search);
+        setRes(true);
+        setSelectedMovie(null);
+      }
+      else {       
+        setRes(false);
+        setSelectedMovie(null);
+      }
+    });
+  }
+
   return (
-    <div className="app">
-      <h1>Buscador IMDb</h1>
+    <div className="App">
+      <h1>Movie Search App</h1>
+      <SearchBar onSearch={search} />
 
-      <SearchBar
-        search={search}
-        setSearch={setSearch}
-        onSearch={searchMovies}
-      />
-
-      {loading && <Loader />}
-
-      {error && <ErrorMessage message={error} />}
-
-      {noResults && <p>No se encontraron resultados.</p>}
-
-      <MovieList
-        movies={movies}
-        onSelectMovie={getMovieDetail}
-      />
-
-      {selectedMovie && (
-        <MovieDetail
-          movie={selectedMovie}
-          onClose={() => setSelectedMovie(null)}
-        />
+      {res ? (
+        selectedMovie ? (
+          <MovieDetail movie={selectedMovie} />
+        ) : (
+          <MovieList movies={movies} onSelectMovie={setSelectedMovie} />
+        )
+      ) : (
+        <ErrorMessage message="No se encontraron resultados" />
       )}
     </div>
-  );
+  )
+
 }
 
 export default App

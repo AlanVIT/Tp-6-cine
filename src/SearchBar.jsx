@@ -1,18 +1,17 @@
-function SearchBar({ search, setSearch, onSearch }) {
+import { useState } from "react";
+
+function SearchBar({onSearch}) {
+
+  const [query, setQuery] = useState("");
+
   return (
     <div className="search-bar">
-      <input
-        type="text"
-        placeholder="Buscar película o serie..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
-
-      <button onClick={onSearch}>
-        Buscar
-      </button>
+      <input type="text" placeholder="buscar pelicula" id="search-input" value={query} onChange={(e) => setQuery(e.target.value)}/>
+      
+      <button onClick={() => onSearch(query)}>Search</button>
     </div>
-  );
+  )
+
 }
 
 export default SearchBar;

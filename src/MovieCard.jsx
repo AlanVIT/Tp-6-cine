@@ -1,25 +1,15 @@
-function MovieCard({ movie, onSelectMovie }) {
-  return (
-    <div
-      className="movie-card"
-      onClick={() => onSelectMovie(movie.imdbID)}
-    >
-      <img
-        src={
-          movie.Poster !== "N/A"
-            ? movie.Poster
-            : "https://via.placeholder.com/300x450"
-        }
-        alt={movie.Title}
-      />
+function MovieCard({ title, year, poster, details }) {        
 
-      <h3>{movie.Title}</h3>
+    return (
+        <div className="movie-card">
+            <img src={poster} alt={`${title} poster`} onClick={() => {details(title)}} />
+            <div className="movie-card-content">
+                <h2>{title}</h2>
+                <p>{year}</p>
+            </div>
+        </div>
+    );
 
-      <p>Año: {movie.Year}</p>
-
-      <p>Tipo: {movie.Type}</p>
-    </div>
-  );
 }
 
 export default MovieCard;
