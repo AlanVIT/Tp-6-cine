@@ -9,6 +9,8 @@ function SearchBar({onSearch}) {
       <input type="text" placeholder="buscar pelicula" id="search-input" value={query} onChange={(e) => setQuery(e.target.value)}/>
       
       <button onClick={() => onSearch(query)}>Search</button>
+      <button onClick={() => setQuery("")}>Limpiar</button>
+
     </div>
   )
 

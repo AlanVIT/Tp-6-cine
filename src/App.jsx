@@ -10,6 +10,7 @@ function App() {
   const [movies, setMovies] = useState([]);
   const [res, setRes] = useState(true);
   const [selectedMovie, setSelectedMovie] = useState(null);
+  const [historial, setHistorial] = useState([]);
 
   function search(query) {
     fetch(`http://www.omdbapi.com/?s=${query}&apikey=a7130018`).then(response => response.json()).then(data => {
@@ -17,6 +18,10 @@ function App() {
         setMovies(data.Search);
         setRes(true);
         setSelectedMovie(null);
+        console.log(query);
+        setHistorial(prev => [...prev, query]);
+        console.log(historial);
+        
       }
       else {       
         setRes(false);
