@@ -1,11 +1,14 @@
 import MovieCard from "./MovieCard";
+import axios from "axios";
 
 function MovieList({ movies, onSelectMovie }) {
   
-    function details(title) {
-        fetch(`http://www.omdbapi.com/?t=${title}&apikey=a7130018`).then(response => response.json()).then(data => {
-            onSelectMovie(data);
-        });
+    async function details(title) {
+
+        const response = await axios.get(`http://www.omdbapi.com/?s=${title}&apikey=a7130018`);
+        const data = response.data
+
+        onSelectMovie(data);
     }
 
     return (

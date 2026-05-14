@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import axios from 'axios'
+
 import SearchBar from './SearchBar'
 import MovieList from './MovieList'
 import MovieDetail from './MovieDetail'
 import ErrorMessage from './ErrorMessage'
+import Historial from './Historial'
 import './App.css'
 
 function App() {
@@ -12,28 +15,35 @@ function App() {
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [historial, setHistorial] = useState([]);
 
-  function search(query) {
-    fetch(`http://www.omdbapi.com/?s=${query}&apikey=a7130018`).then(response => response.json()).then(data => {
-      if (data.Response === "True"){
-        setMovies(data.Search);
-        setRes(true);
-        setSelectedMovie(null);
-        console.log(query);
-        setHistorial(prev => [...prev, query]);
-        console.log(historial);
-        
-      }
-      else {       
-        setRes(false);
-        setSelectedMovie(null);
-      }
-    });
-  }
+  
+  async function search(query) {
 
-  return (
-    <div className="App">
+    const response = await axios.get(`http://www.omdbapi.com/?s=${query}&apikey=a7130018`);
+
+        const data = response.data
+
+        if (data.Response === "True"){
+          setMovies(data.Search);
+          setRes(true);
+          setSelectedMovie(null);
+          console.log(query);
+          setHistorial(prev => [...prev, query]);
+
+
+        }
+        else {       
+          setRes(false);
+          setSelectedMovie(null);
+        }
+    };
+    
+    useEffect(() => { console.log(historial); }, [historial]);
+    
+    return (
+      <div className="App">
       <h1>Movie Search App</h1>
       <SearchBar onSearch={search} />
+      <Historial historial={historial}/>
 
       {res ? (
         selectedMovie ? (
@@ -46,7 +56,8 @@ function App() {
       )}
     </div>
   )
-
 }
-
+  
+  
+  
 export default App

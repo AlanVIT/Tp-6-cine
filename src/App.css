@@ -225,3 +225,40 @@
     max-height: 360px;
   }
 }
+
+.historial-container {
+  margin-top: 30px;
+  padding: 20px;
+  background: #1e1e2f;
+  border-radius: 16px;
+  width: 320px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.historial-title {
+  color: #ffffff;
+  font-size: 22px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.historial-list {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.historial-item {
+  background: #2d2d44;
+  color: #f1f1f1;
+  padding: 12px 15px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.historial-item:hover {
+  background: #4f46e5;
+  transform: translateX(5px);
+}

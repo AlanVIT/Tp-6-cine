@@ -1,21 +1,25 @@
-import MovieCard from "./MovieCard";
+function Historial({ historial }) {
 
-function MovieList({ movies, onSelectMovie }) {
-  
-    function details(title) {
-        fetch(`http://www.omdbapi.com/?t=${title}&apikey=a7130018`).then(response => response.json()).then(data => {
-            onSelectMovie(data);
-        });
-    }
+  return (
 
-    return (
-        <div className="movie-list">
-            {movies.map(movie => {
-                return <MovieCard key={movie.imdbID} title={movie.Title} year={movie.Year} poster={movie.Poster} details={details} />
-            })}
-        </div>
-    );
+    <div className="historial-container">
 
+      <h2 className="historial-title">
+        Historial de búsquedas
+      </h2>
+
+      <div className="historial-list">
+
+        {historial.map((movie, index) => (
+          <div className="historial-item" key={index}>
+            {movie}
+          </div>
+        ))}
+
+      </div>
+
+    </div>
+  );
 }
 
-export default MovieList;
+export default Historial;
